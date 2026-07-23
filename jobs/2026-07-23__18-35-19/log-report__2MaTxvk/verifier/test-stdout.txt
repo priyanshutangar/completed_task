@@ -1,0 +1,87 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py FFFF                                            [100%]
+
+=================================== FAILURES ===================================
+_________________ test_criterion_1_valid_json_with_exact_keys __________________
+
+    def test_criterion_1_valid_json_with_exact_keys():
+        """Criterion 1: report.json is valid JSON with exactly total_requests, unique_ips, top_path."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found at /app/report.json"
+E       AssertionError: no report.json found at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:15: AssertionError
+_______________________ test_criterion_2_total_requests ________________________
+
+    def test_criterion_2_total_requests():
+        """Criterion 2: total_requests equals the exact count of request lines in access.log."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found at /app/report.json"
+E       AssertionError: no report.json found at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:15: AssertionError
+_________________________ test_criterion_3_unique_ips __________________________
+
+    def test_criterion_3_unique_ips():
+        """Criterion 3: unique_ips equals the exact count of distinct client IPs."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found at /app/report.json"
+E       AssertionError: no report.json found at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:15: AssertionError
+__________________________ test_criterion_4_top_path ___________________________
+
+    def test_criterion_4_top_path():
+        """Criterion 4: top_path equals the most-requested path in the log."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found at /app/report.json"
+E       AssertionError: no report.json found at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_criterion_1_valid_json_with_exact_keys
+FAILED ../tests/test_outputs.py::test_criterion_2_total_requests - AssertionE...
+FAILED ../tests/test_outputs.py::test_criterion_3_unique_ips - AssertionError...
+FAILED ../tests/test_outputs.py::test_criterion_4_top_path - AssertionError: ...
+============================== 4 failed in 0.09s ===============================
